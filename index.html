@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebNova — Construir • Inovar • Crescer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --warm: #b45309;
+      --warm-soft: #fef3c7;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--accent);
+      background: transparent;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
+      line-height: 1.14;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .hero-note {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-media {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .laptop-mockup {
+      background: #e2e8f0;
+      border-radius: 14px 14px 6px 6px;
+      padding: 12px 12px 16px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .laptop-screen {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .browser-bar {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .screen-body {
+      padding: 18px;
+    }
+
+    .entrepreneur-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-svg {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 2px solid var(--accent-soft);
+      overflow: hidden;
+    }
+
+    .screen-preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .screen-preview-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .screen-preview-text {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .laptop-base {
+      height: 10px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+      border-radius: 0 0 12px 12px;
+      margin: 0 -6px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .curiosity-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .curiosity-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .bullet-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .index-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .index-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    .stat-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-number.muted-stat {
+      color: var(--warm);
+    }
+
+    .stat-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0 6px;
+      font-size: 1rem;
+    }
+
+    .stat-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill-warm {
+      width: 78%;
+      height: 100%;
+      background: var(--warm);
+      border-radius: 999px;
+    }
+
+    .progress-fill-teal {
+      width: 22%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .mini-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      width: fit-content;
+    }
+
+    .mini-tag.risk {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .mini-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .margin-highlight {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+    }
+
+    .plan-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .plan-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .plan-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .attention-box {
+      margin-top: 28px;
+      background: var(--bg-surface);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .attention-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .attention-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .testimonial-quote {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .final-cta {
+      padding: 64px 0 84px;
+    }
+
+    .cta-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .cta-panel p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .whatsapp-meta {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .index-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#topo" class="brand" aria-label="WebNova">
+        <span class="brand-monogram">N</span>
+        <span class="brand-text">
+          <span class="brand-name">WebNova</span>
+          <span class="brand-tagline">Construir • Inovar • Crescer</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#curiosidade">Curiosidade</a>
+        <a href="#indice-mocambique">Moçambique (78% / 22%)</a>
+        <a href="#margens">Margens e Riscos</a>
+        <a href="#opcoes">Opções</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#conversa-final">Conversar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">WebNova • Presença Digital com Clareza em Moçambique</span>
+          <h1>Cada negócio em Moçambique tem uma história que merece ser encontrada com clareza.</h1>
+          <p>
+            A <strong>WebNova</strong> (<em>Construir • Inovar • Crescer</em>) acompanha empreendedores, lojas, restaurantes e prestadores de serviços na criação de sites profissionais, organização da divulgação e tráfego pago nas plataformas certas — sem pressa, sem pressão agressiva e com foco em educação e confiança.
+          </p>
+          <div class="hero-note">
+            <strong>Visão consultiva:</strong> antes de falar em fechar qualquer coisa, vale a pena observar como o público descobre negócios hoje, o que separa quem cresce com consistência de quem passa despercebido e como a presença digital fortalece o dia a dia do negócio.
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="laptop-mockup">
+            <div class="laptop-screen">
+              <div class="browser-bar">
+                <div class="dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span>webnova.mz • vitrine digital</span>
+                <span>24/7</span>
+              </div>
+              <div class="screen-body">
+                <div class="entrepreneur-card">
+                  <svg class="avatar-svg" viewBox="0 0 80 80" role="img" aria-label="Empreendedora negra ao computador portátil">
+                    <circle cx="40" cy="40" r="40" fill="#e6fffa" />
+                    <path d="M18 74c2-14 11-22 22-22s20 8 22 22" fill="#0f766e" />
+                    <circle cx="40" cy="31" r="13" fill="#5c3a21" />
+                    <path d="M26 28c0-9 6-15 14-15s14 6 14 15c-3-4-8-6-14-6s-11 2-14 6z" fill="#1e1b18" />
+                    <circle cx="35" cy="31" r="1.6" fill="#ffffff" />
+                    <circle cx="45" cy="31" r="1.6" fill="#ffffff" />
+                    <path d="M36 36c2 2 6 2 8 0" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                  </svg>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #0f172a;">Empreendedora ao computador portátil</div>
+                    <div style="font-size: 0.82rem; color: #475569;">A acompanhar pedidos, catálogo e mensagens com organização no site da WebNova.</div>
+                  </div>
+                </div>
+                <div class="screen-preview-box">
+                  <div class="screen-preview-title">WebNova — Construir • Inovar • Crescer</div>
+                  <div class="screen-preview-text">
+                    Apresentação clara dos serviços, confiança para novos clientes e ligação direta ao WhatsApp <strong>877 557 545</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curiosidade">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Curiosidade e Confiança</span>
+          <h2>O que costuma passar despercebido quando um negócio depende apenas do boca-a-boca?</h2>
+          <p>
+            Muitos empreendedores trabalham duro todos os dias, mas deixam detalhes importantes em aberto no momento em que alguém procura o seu nome ou serviço pela internet.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Alíneas que despertam curiosidade</h3>
+            <ul class="curiosity-list">
+              <li>
+                <span class="bullet-badge">1</span>
+                <span>Quando um potencial cliente pesquisa o teu negócio e não encontra um espaço próprio organizado, o que ele deduz sobre a dimensão e a clareza da empresa?</span>
+              </li>
+              <li>
+                <span class="bullet-badge">2</span>
+                <span>Quantas pessoas perguntam preços, horários ou localização repetidamente porque não existe um ponto central claro onde ver tudo num só lugar?</span>
+              </li>
+              <li>
+                <span class="bullet-badge">3</span>
+                <span>De que forma a divulgação pontual se transforma em procura contínua quando o visitante encontra uma estrutura confiável ao chegar?</span>
+              </li>
+              <li>
+                <span class="bullet-badge">4</span>
+                <span>Como o tempo poupado no atendimento e na apresentação melhora a capacidade de atender mais clientes com tranquilidade?</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Pilares de confiança da WebNova</h3>
+            <p style="margin-bottom: 16px;">
+              Construir presença digital exige acompanhamento sério, linguagem simples e tranquilidade operacional do início ao fim.
+            </p>
+            <ul class="curiosity-list">
+              <li>
+                <span class="bullet-badge">✓</span>
+                <span><strong>Profissionais especializados:</strong> equipa dedicada à estruturação visual, organização das páginas e campanhas de tráfego pago com critério.</span>
+              </li>
+              <li>
+                <span class="bullet-badge">✓</span>
+                <span><strong>Atendimento 24 horas:</strong> suporte contínuo para acompanhar dúvidas, ajustes e necessidades do teu negócio quando precisares.</span>
+              </li>
+              <li>
+                <span class="bullet-badge">✓</span>
+                <span><strong>Segurança e clareza:</strong> foco em navegação limpa, páginas organizadas e comunicação transparente sem promessas irreais.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="indice-mocambique">
+      <div class="container">
+        <div class="index-box">
+          <div class="section-header" style="margin-bottom: 16px;">
+            <span class="section-tag">Panorama em Moçambique</span>
+            <h2>Índice de empresas sem site em Moçambique: 78% ainda não têm, 22% já estão no digital</h2>
+            <p>
+              O cenário digital em Moçambique mostra uma oportunidade clara para quem decide estruturar a presença online antes que o mercado fique mais disputado.
+            </p>
+          </div>
+
+          <div class="index-stats">
+            <div class="stat-panel">
+              <div class="stat-number muted-stat">78%</div>
+              <div class="stat-label">Empresas em Moçambique sem site próprio</div>
+              <p class="stat-desc">
+                Grande parte dos negócios locais ainda não dispõe de um site próprio, dependendo quase exclusivamente de indicações informais ou publicações soltas.
+              </p>
+              <div class="progress-track">
+                <div class="progress-fill-warm"></div>
+              </div>
+            </div>
+
+            <div class="stat-panel">
+              <div class="stat-number">22%</div>
+              <div class="stat-label">Empresas que já marcam presença digital</div>
+              <p class="stat-desc">
+                Uma fatia menor já apresenta o seu catálogo, credenciais e canais de contacto de forma organizada, captando a atenção de quem pesquisa com intenção.
+              </p>
+              <div class="progress-track">
+                <div class="progress-fill-teal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="margens">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Exemplos Práticos de Margens de Lucro</span>
+          <h2>Como a apresentação e a divulgação influenciam a margem do negócio</h2>
+          <p>
+            Quatro cenários ilustrativos mostram como a clareza na oferta e o alcance de novos clientes ajudam a proteger e ampliar a margem de lucro.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag">Exemplo 01 • Alimentação</span>
+              <h3>Pizzaria e take-away local</h3>
+              <p>
+                Com cardápio organizado, combos claros e divulgação direcionada a quem pede à noite, o ticket médio sobe sem depender apenas de descontos agressivos.
+              </p>
+            </div>
+            <div class="margin-highlight">Foco na margem: combos com maior valor percebido</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag">Exemplo 02 • Comércio</span>
+              <h3>Loja de moda e acessórios</h3>
+              <p>
+                Quando as peças e tamanhos ficam bem apresentados e o público local descobre as novidades com facilidade, reduz-se o tempo parado em stock.
+              </p>
+            </div>
+            <div class="margin-highlight">Foco na margem: giro mais rápido sem queima de preço</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag">Exemplo 03 • Serviços</span>
+              <h3>Prestação de serviços técnicos</h3>
+              <p>
+                Mostrar processos, garantias e áreas de atuação transmite confiança imediata, permitindo precificar pelo valor do serviço e não apenas pelo menor valor.
+              </p>
+            </div>
+            <div class="margin-highlight">Foco na margem: clientes mais qualificados</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag">Exemplo 04 • Saúde e Estética</span>
+              <h3>Clínica, barbearia ou estúdio</h3>
+              <p>
+                Agendamentos e serviços bem explicados evitam ruído no atendimento e aumentam a recorrência de clientes que voltam todos os meses.
+              </p>
+            </div>
+            <div class="margin-highlight">Foco na margem: recorrência e agenda mais estável</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="falta-divulgacao">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">O Custo da Falta de Divulgação</span>
+          <h2>Exemplos de negócios que fecharam ou perderam força por não saber divulgar</h2>
+          <p>
+            Ter um bom produto ou serviço não basta quando o mercado não sabe que o negócio existe ou não consegue encontrá-lo na hora certa.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag risk">Caso 01 • Encerramento</span>
+              <h3>Café e pastelaria artesanal</h3>
+              <p>
+                Produzia salgados e bolos frescos todos os dias, mas sem divulgação constante nem presença digital o movimento ficou restrito a poucos vizinhos e o espaço fechou.
+              </p>
+            </div>
+            <div class="margin-highlight" style="color: var(--warm);">Lição: produto bom sem alcance não sustenta custos fixos</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag risk">Caso 02 • Perda de clientes</span>
+              <h3>Loja de calçado e roupas</h3>
+              <p>
+                Esperava que as pessoas passassem em frente à porta, enquanto concorrentes com divulgação ativa atraíam clientes de outros bairros todos os fins de semana.
+              </p>
+            </div>
+            <div class="margin-highlight" style="color: var(--warm);">Lição: esperar pelo acaso reduz o fluxo diário</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag risk">Caso 03 • Estagnação</span>
+              <h3>Estúdio de fotografia e eventos</h3>
+              <p>
+                Possuía equipamento e qualidade visual, mas sem portfólio acessível online nem campanhas regulares perdia contratos para quem mostrava o trabalho com clareza.
+              </p>
+            </div>
+            <div class="margin-highlight" style="color: var(--warm);">Lição: sem prova visual acessível, a confiança demora</div>
+          </div>
+
+          <div class="mini-card">
+            <div>
+              <span class="mini-tag risk">Caso 04 • Queda de procura</span>
+              <h3>Serviços de manutenção e reparação</h3>
+              <p>
+                Quando os clientes precisavam de atendimento urgente, procuravam na internet e contratavam empresas fáceis de encontrar, deixando o negócio de fora das escolhas.
+              </p>
+            </div>
+            <div class="margin-highlight" style="color: var(--warm);">Lição: quem não é encontrado perde a oportunidade</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="opcoes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Formatos Disponíveis</span>
+          <h2>Opções pensadas para diferentes momentos do teu negócio</h2>
+          <p>
+            Valores transparentes em Meticais para quem deseja dar o passo com simplicidade e clareza.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="plan-card">
+            <div>
+              <div class="plan-name">Formato Básico</div>
+              <div class="plan-price">447 MT</div>
+              <p class="plan-desc">
+                Ideal para quem quer começar com uma presença digital essencial, limpa e objetiva.
+              </p>
+              <ul class="plan-list">
+                <li>Estrutura de site essencial e responsiva</li>
+                <li>Apresentação clara do negócio e contactos</li>
+                <li>Acompanhamento de equipa especializada</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <div class="plan-name">Formato Médio</div>
+              <div class="plan-price">743 MT</div>
+              <p class="plan-desc">
+                Indicada para negócios que querem detalhar melhor serviços, produtos e diferenciais.
+              </p>
+              <ul class="plan-list">
+                <li>Estrutura ampliada para serviços ou catálogo</li>
+                <li>Organização visual voltada à confiança do cliente</li>
+                <li>Suporte contínuo com atendimento 24 horas</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="plan-card featured">
+            <div>
+              <div class="plan-name">Formato Premium</div>
+              <div class="plan-price">1.199 MT</div>
+              <p class="plan-desc">
+                Completa para quem pretende unir presença digital a 3 dias de tráfego pago.
+              </p>
+              <ul class="plan-list">
+                <li>Site completo e bem estruturado</li>
+                <li><strong>3 dias de tráfego pago</strong> no Facebook ou na plataforma da escolha do cliente</li>
+                <li>Suporte 24 horas e acompanhamento dedicado</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="attention-box">
+          <div class="attention-title">Atenção: Primeiro a entrega, depois o pagamento</div>
+          <p class="attention-text">
+            O <strong>Grupo WebNova primeiro entrega o site e só depois recebe o pagamento</strong>. Assim, podes ver o trabalho pronto e conferir a qualidade antes de efetuar o acerto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Depoimentos</span>
+          <h2>O que dizem empreendedores acompanhados pela WebNova</h2>
+          <p>
+            Relatos de quem valorizou uma abordagem respeitosa, clara e centrada no crescimento real do negócio.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <p class="testimonial-quote">
+              "Não senti pressão em momento algum. Explicaram tudo com calma, entregaram o site primeiro e hoje os clientes já encontram os nossos serviços com muito mais facilidade."
+            </p>
+            <div class="testimonial-author">Helena Matsinhe</div>
+            <div class="testimonial-role">Empreendedora • Maputo</div>
+          </div>
+
+          <div class="card">
+            <p class="testimonial-quote">
+              "Ter um espaço organizado ajudou a responder menos perguntas soltas e a apresentar melhor o que fazemos. O suporte sempre esteve disponível quando precisamos."
+            </p>
+            <div class="testimonial-author">Carlos Tembe</div>
+            <div class="testimonial-role">Prestador de Serviços • Matola</div>
+          </div>
+
+          <div class="card">
+            <p class="testimonial-quote">
+              "A combinação entre um site bem feito e os dias de tráfego pago trouxe mais movimento e clareza para o negócio, com total transparência do início ao fim."
+            </p>
+            <div class="testimonial-author">Fátima Nhantumbo</div>
+            <div class="testimonial-role">Comércio Local • Beira</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conversa-final" class="final-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <span class="section-tag">Próximo Passo</span>
+          <h2>Pronto para dar o próximo passo com tranquilidade?</h2>
+          <p>
+            Se fizer sentido para o teu negócio agora, fala diretamente connosco no WhatsApp. Lembra-te: o Grupo WebNova primeiro entrega o site e só depois recebe o pagamento.
+          </p>
+          <a
+            class="btn-whatsapp"
+            href="https://wa.me/258877557545?text=Ol%C3%A1%20WebNova%2C%20quero%20o%20meu%20site%20agora."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quero o meu site agora
+          </a>
+          <div class="whatsapp-meta">
+            WhatsApp oficial da WebNova: <strong>877 557 545</strong> • Atendimento 24 horas
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>WebNova</strong> — Construir • Inovar • Crescer • WhatsApp: 877 557 545
+    </div>
+  </footer>
+
+</body>
+</html>
